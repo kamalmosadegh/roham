@@ -74,13 +74,18 @@ data class LLMModel(
         val allAnthropic = listOf(claudeFable5, claudeOpus48, claudeOpus46, claudeSonnet5, claudeSonnet46, claudeHaiku45)
 
         // Gemini
+        // nanoMuse: Google retired gemini-3-pro-preview (API 404; the error tells
+        // clients to move to gemini-3.1-pro-preview), so the 3.1 Pro preview is
+        // the first entry, which is the default a fresh install picks. Mirrors
+        // iOS LLMTypes.swift, where gemini31ProPreview is listed first.
+        val gemini31Pro = LLMModel("gemini-3.1-pro-preview", "Gemini 3.1 Pro (Preview)", "Google")
         val gemini3Pro = LLMModel("gemini-3-pro-preview", "Gemini 3 Pro (Preview)", "Google")
         val gemini3Flash = LLMModel("gemini-3-flash-preview", "Gemini 3 Flash (Preview)", "Google")
         val gemini25Pro = LLMModel("gemini-2.5-pro", "Gemini 2.5 Pro", "Google")
         val gemini25Flash = LLMModel("gemini-2.5-flash", "Gemini 2.5 Flash", "Google")
         val gemini25FlashLite = LLMModel("gemini-2.5-flash-lite", "Gemini 2.5 Flash Lite", "Google")
 
-        val allGemini = listOf(gemini3Pro, gemini3Flash, gemini25Pro, gemini25Flash, gemini25FlashLite)
+        val allGemini = listOf(gemini31Pro, gemini3Pro, gemini3Flash, gemini25Pro, gemini25Flash, gemini25FlashLite)
 
         // OpenAI — GPT-5.x and o-series ALWAYS support reasoning
         // (`reasoning_effort` field is required on Codex-OAuth and respected

@@ -28,6 +28,10 @@ internal fun inferContextWindowTokens(model: LLMModel): Int {
         idLower.contains("gemini-1.5-pro") ||
         idLower.contains("gemini-2.5-flash") ||
         idLower.contains("gemini-3-pro") ||
+        // nanoMuse: the 3.1 family is the 1M-context class too; "gemini-3.1-pro"
+        // does not contain "gemini-3-pro", so it needs its own match.
+        idLower.contains("gemini-3.1-pro") ||
+        idLower.contains("gemini-3.1-flash") ||
         idLower.contains("gemini-3-flash")
     ) return 1_000_000
 
