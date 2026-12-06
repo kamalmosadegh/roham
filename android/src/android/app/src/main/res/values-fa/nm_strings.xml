@@ -692,7 +692,6 @@
     <string name="nm_welcome_skip">فعلا رد شو</string>
     <string name="nm_welcome_hands_fine_print">بقیه بدون این‌ها کار می‌کند. آن‌ها هر وقت خواستید زیر تنظیمات ← دست‌ها هستند.</string>
     <string name="nm_welcome_meet_fine_print">پیش از هر چیزی که قابل بازگشت نیست (حذف، ارسال، پرداخت) متوقف می‌شود و اول از شما می‌پرسد.</string>
-    <string name="nm_cloud_title" translatable="false">nanoMuse Cloud</string>
     <string name="nm_cloud_signin_title">شروع با nanoMuse Cloud</string>
     <string name="nm_cloud_signin_subtitle">یک کد به گوشی یا صندوق ورودی شما، یا رمزتان، وقتی که یکی تنظیم کرده باشید.</string>
     <string name="nm_cloud_mode_code">با کد</string>
@@ -709,7 +708,6 @@
     <!-- Your own relay (0.1.38): the sign-in screen's server form and the account page's row -->
     <string name="nm_cloud_other_server">استفاده از سرور دیگر</string>
     <string name="nm_cloud_server_url">آدرس رله</string>
-    <string name="nm_cloud_server_hint" translatable="false">https://relay.example.org</string>
     <string name="nm_cloud_server_check">بررسی</string>
     <string name="nm_cloud_server_use">استفاده از این سرور</string>
     <string name="nm_cloud_server_now">سرور: %1$s</string>
