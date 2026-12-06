@@ -1,6 +1,6 @@
 # The avatar studio
 
-The agent's face is the bundled dragon until you ask for another; inspiration cards do
+The agent's face is the bundled Roham until you ask for another; inspiration cards do
 not change that default. On the phone since
 0.1.20 and, from 0.1.23, on the web app and the desktop through the runtime
 (`nanomuse/avatar/studio.py`), the studio draws one from a description, in the chat:
@@ -25,7 +25,7 @@ not change that default. On the phone since
    one, or say which (「第二个」, "the first one", "top right"); *Redraw* for four more.
 4. **The poses.** The pick is the idle still; four edits of it are the other moods (working
    with headphones at a laptop, waiting with a crystal ball, happy hugging a star, sorry with a
-   sweat drop), the set the dragon has. They land in the workspace under
+   sweat drop), the set Roham has. They land in the workspace under
    `avatar/<face>/<mood>.webp`; the profile's `avatar` becomes the face id; every app on the
    account shows it (through `/api/files/avatar/<face>/<mood>.webp`). A pose that could not
    be drawn shows the idle picture instead.
@@ -63,7 +63,7 @@ and `[llm] video_base_url` naming the host of that API when it is not the chat m
 relaying host such as the showcase gateway sets it for its runtimes). They land in `avatar/<face>/<mood>.mp4`; the card shows the stage `animating` while they
 come, the cost card counts them, and a clip that fails leaves its still. An OpenAI-compatible
 provider without a video API gives stills only. The web and the desktop play the clips at
-44 px and above (the dragon's own four ship with the web app) and show stills below that,
+44 px and above (Roham's own four ship with the web app) and show stills below that,
 in lists and pickers, under `prefers-reduced-motion`, or when a clip is missing.
 
 `GET /api/avatar` says whether a face can be drawn here (and with which clip model), which
@@ -89,7 +89,7 @@ since there is only the one clip. Where a still is shown (under the clip until i
 is on screen, in the share cards, in the tiles) the stills of a studio face keep their place,
 and with no studio face the clip's first frame is the still. Before anything changes, a
 preview plays the clip in the face's own round frame, with *Use* and *Cancel*; *Default face*
-removes the clip, and the studio face or the dragon shows again.
+removes the clip, and the studio face or Roham shows again.
 
 On Android, you can import your first clip without generating a studio avatar first.
 The app creates its local avatar folder when it copies the clip for preview.
