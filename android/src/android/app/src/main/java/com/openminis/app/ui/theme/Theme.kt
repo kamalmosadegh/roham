@@ -11,7 +11,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily // nanoMuse: Vazirmatn, fa only
 import androidx.compose.ui.text.font.FontWeight // nanoMuse
+import io.github.nanomuse.ui.VazirmatnFontFamily // nanoMuse: Vazirmatn, fa only
+import java.util.Locale // nanoMuse: Vazirmatn, fa only
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -178,11 +181,19 @@ private fun TextStyle.scale(factor: Float): TextStyle =
 // everything at zero tracking, runs body at 16 and its captions at 13, and
 // weights titles SemiBold. The face stays the device's default so the app
 // matches Muse on the same phone (MiSans, Roboto, …) and Chinese and Latin
-// never come from two fonts.
+// never come from two fonts. Persian is the exception: when the locale is fa
+// the face is the bundled Vazirmatn (see museTypography), so Persian reads in
+// its own type while every other locale keeps the system face.
 private fun museTypography(): Typography {
     val base = Typography()
+    // nanoMuse: Vazirmatn for Persian UI only. Locale.getDefault() tracks the
+    // app language: LocaleWrap sets it pre-Tiramisu, the system LocaleManager
+    // from Tiramisu on. Glyphs Vazirmatn does not carry fall through to the
+    // system face per glyph.
+    val fontFamily =
+        if (Locale.getDefault().language == "fa") VazirmatnFontFamily else FontFamily.Default
     fun TextStyle.muse(size: Int, line: Int, weight: FontWeight = FontWeight.Normal) =
-        copy(fontSize = size.sp, lineHeight = line.sp, letterSpacing = 0.sp, fontWeight = weight)
+        copy(fontSize = size.sp, lineHeight = line.sp, letterSpacing = 0.sp, fontWeight = weight, fontFamily = fontFamily)
     return Typography(
         displayLarge = base.displayLarge.muse(56, 64, FontWeight.SemiBold),
         displayMedium = base.displayMedium.muse(44, 52, FontWeight.SemiBold),

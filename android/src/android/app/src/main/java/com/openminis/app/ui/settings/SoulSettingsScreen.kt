@@ -716,11 +716,13 @@ private fun LangPicker(lang: String, onLangChange: (String) -> Unit) {
         "auto" to stringResource(R.string.soul_lang_auto),
         "zh" to stringResource(R.string.soul_lang_zh),
         "en" to stringResource(R.string.soul_lang_en),
+        // nanoMuse: Persian is a fixed reply language now, like Chinese and English.
+        "fa" to stringResource(R.string.soul_lang_fa),
     )
     val current = options.firstOrNull { it.first == lang } ?: options.first()
     var expanded by remember { mutableStateOf(false) }
-    // Render the picker as a simple labeled row of buttons. Three options
-    // (auto / Chinese / English) fit comfortably without a dropdown — avoids
+    // Render the picker as a simple labeled row of buttons. Four options
+    // (auto / Chinese / English / Persian) fit comfortably without a dropdown — avoids
     // depending on material3 ExposedDropdownMenu, which has a fragile
     // alignment story across compose versions.
     Column(modifier = Modifier.fillMaxWidth()) {

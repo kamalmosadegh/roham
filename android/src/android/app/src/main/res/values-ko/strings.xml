@@ -245,6 +245,8 @@
     <string name="soul_lang_auto">자동</string>
     <string name="soul_lang_zh">中文</string>
     <string name="soul_lang_en">English</string>
+    <!-- nanoMuse: Persian reply-language option (soul.lang "fa") -->
+    <string name="soul_lang_fa">فارسی</string>
     <string name="soul_body_placeholder">Agent가 어떤 말투로 말하고 어떻게 생각하며 행동해야 하는지 설명하세요…</string>
     <string name="soul_length_indicator">%1$d자</string>
     <string name="soul_count_zero">0자</string>

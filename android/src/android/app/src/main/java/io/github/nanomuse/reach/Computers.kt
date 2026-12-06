@@ -127,7 +127,12 @@ object Computers {
         hub(
             c,
             "task",
-            JSONObject().put("text", text).put("from", Hub.name(context)).put("language", uiLanguage(context)),
+            JSONObject().put("text", text).put("from", Hub.name(context)).put(
+                "language",
+                // The tag the target answers in: the detected language of the text when
+                // detection names one outright, else this phone's screen language.
+                io.github.nanomuse.chat.ReplyLanguage.outgoingTag(text, uiLanguage(context)),
+            ),
             timeoutMs = io.github.nanomuse.hub.HubClient.TASK_TIMEOUT_MS,
             onEvent = onEvent,
         )

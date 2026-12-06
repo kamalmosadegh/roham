@@ -801,7 +801,7 @@ class PhoneOperator:
             outcome.status = "failed"
             reply_language = language or self._run_language or ""
             if reply_language in ("", "auto"):
-                reply_language = "zh" if prompts.detect_language(goal) == "Chinese" else "en"
+                reply_language = prompts.reply_tag(goal)
             outcome.message = task_budget.BudgetExceeded(reason).message(reply_language)
         finally:
             # Whatever way the task ended — done, a question, Stop, a device that went away,

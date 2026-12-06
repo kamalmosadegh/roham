@@ -1097,8 +1097,9 @@ internal object ConfigBuiltins {
             ClosureField(
                 path = "soul.lang",
                 displayName = "Soul language",
-                description = "Preferred response language: auto / zh / en. Older SOUL.md files missing the field are upgraded on first write.",
-                valueSchema = ConfigSchema.StrEnum(listOf("auto", "zh", "en")),
+                // nanoMuse: Persian is a fixed reply language now, like Chinese and English.
+                description = "Preferred response language: auto / zh / en / fa. Older SOUL.md files missing the field are upgraded on first write.",
+                valueSchema = ConfigSchema.StrEnum(listOf("auto", "zh", "en", "fa")),
                 risk = ConfigRisk.SENSITIVE,
                 revertable = true,
                 reader = {

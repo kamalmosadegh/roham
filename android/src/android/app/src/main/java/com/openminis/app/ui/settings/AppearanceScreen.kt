@@ -254,6 +254,11 @@ private val languageOptions = listOf(
     // purpose \u2014 the resources live in values-pt-rBR and the wording is
     // Brazilian, so the tag should say so rather than claim generic "pt".
     LanguageOption("pt-BR", "\uD83C\uDDE7\uD83C\uDDF7", "Portugu\u00EAs (Brasil)"),
+    // nanoMuse: fa — flag \uD83C\uDDEE\uD83C\uDDF7 (IR), self-name \u0641\u0627\u0631\u0633\u06CC
+    // (Farsi). No legacy-code caveat: the tag and the directory (values-fa)
+    // agree, and fa-IR falls through to values-fa. Persian plurals are the
+    // English one/other pair, so the existing plurals need no new quantities.
+    LanguageOption("fa", "\uD83C\uDDEE\uD83C\uDDF7", "\u0641\u0627\u0631\u0633\u06CC"),
 )
 
 fun getAppearancePrefs(context: Context): SharedPreferences =

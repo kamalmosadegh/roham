@@ -372,3 +372,12 @@ def test_shortening_is_logged_without_tool_output_text():
     assert notices and all(call.id in record and "characters" in record for record in notices)
     assert all("PRIVATE_OUTPUT_MARKER" not in record for record in notices)
     assert result.content == original
+
+
+def test_budget_exceeded_message_in_persian():
+    """The stop message answers in Persian for a "fa" reply language, the way it already
+    does in Chinese for "zh", and stays English otherwise."""
+    assert budgets.BudgetExceeded("time").message("fa") == "کار متوقف شد: سقف زمان رسید."
+    assert budgets.BudgetExceeded("token").message("Persian") == "کار متوقف شد: سقف توکن رسید."
+    assert budgets.BudgetExceeded("time").message("zh") == "任务已停止：达到时间预算。"
+    assert budgets.BudgetExceeded("time").message("en").startswith("Task stopped")

@@ -162,6 +162,10 @@ The showcase's Caddy is built with [caddy-dns/cloudflare](https://github.com/cad
 
 The web app's typeface, [Figtree](https://github.com/erikdkennedy/figtree) by Erik Kennedy, ships in `web/public/fonts/` under the OFL (`web/public/fonts/OFL.txt`). The desktop app and the docs site are set in the system's fonts (`harness/dsh-nanomuse/src/client/styles.ts`, `website/.vitepress/theme/custom.css`; VitePress's default theme still ships its own Inter files, OFL, in the built site); the Android app's monospace face, JetBrains Mono under `res/font/`, is upstream's and covered by the OpenMinis inventory above.
 
+### Vazirmatn (SIL Open Font License 1.1)
+
+The Android app's Persian typeface, [Vazirmatn](https://github.com/rastikerdar/vazirmatn) v33.003 by the Vazirmatn Project Authors, ships in `android/src/android/app/src/main/res/font/` (`vazirmatn_regular`, `vazirmatn_medium`, `vazirmatn_semibold`, `vazirmatn_bold`) under the OFL (`android/src/android/app/src/main/assets/nanomuse/licenses/Vazirmatn-OFL.txt`). It is the UI face only when the app runs in Persian (`io.github.nanomuse.ui.VazirmatnFontFamily`, applied in `museTypography()`); every other locale keeps the device default face.
+
 ### simple-icons (CC0 1.0)
 
 The brand marks beside the services in the desktop app's connector catalogue are SVG paths from [simple-icons](https://simpleicons.org/) 16.33.0, written into `harness/dsh-nanomuse/src/client/brand-marks.ts` by `harness/dsh-nanomuse/scripts/brand-marks.mjs`. The set is CC0 1.0; the marks and names themselves belong to the services they stand for and only say which service a row is.

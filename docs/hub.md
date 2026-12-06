@@ -86,9 +86,10 @@ Two kinds of request travel over the hub:
   the device that asked.
 - **Tasks.** `task {text, conversation?, language?, stream?}`: a whole job in words for the target device's own
   Muse, in a conversation of its own (`conversation` names it; the sender's id
-  when absent). `language` (runtime 1.0.0, optional) is the BCP-47 tag of the
-  asking device's screens; the target answers in it instead of guessing from
-  the text. It may take minutes. When that Muse hits
+  when absent). `language` (runtime 1.0.0, optional) is the BCP-47 tag the asking
+  device sends: the detected language of the task text when the sender can name
+  it, else the asking device's screens; the target answers in it instead of
+  guessing from the text. It may take minutes. When that Muse hits
   something that needs approval, it does not decide alone: the question travels
   back as an `event {stage:"approval"}` and the asking device shows its usual
   card (RiskGate on the phone, the terminal prompt on the desktop, a card in the

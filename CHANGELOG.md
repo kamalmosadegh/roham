@@ -25,6 +25,8 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 
 ### Runtime
 
+- Told Persian apart from Arabic in language detection (Persian-only letters and the Persian forms of kaf and yeh name a message Persian) so Persian input in auto mode is answered in Persian, and accepted a fixed reply language typed in its own script ("فارسی").
+
 - Kept goal file evidence unknown when its path changed during collection or the artifact had multiple hardlinks.
 - Added host-confirmed evaluation contracts in goals storage (managed with `nanomuse goals contract show`, `set` and `clear` without giving the agent tool write access) and default read-only workspace artifact collectors for the shadow goal observer. For #979.
 - Treated unboxed `python_execute` calls and sandboxes without network isolation as network egress for Sentinel taint tracking, and caught comma-separated imports, `from` imports, `Path` deletions and `..` workspace path traversals in `code_reach`.
@@ -63,6 +65,8 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 - Added AI/ML API's hosted MCP server (`https://mcp.aimlapi.com/mcp`) to the connector catalogue for desktop and phones under Search, with OAuth sign-in. Tool and model runs are billed to the person's AI/ML API account; finding tools and models and checking the balance are free.
 
 ### Android
+
+- Named the reply language in the chat system prompt (Persian when the latest message is written in Persian, Arabic, Chinese and the other detected languages the same way) so Persian input is answered in Persian instead of English, and added Persian ("fa") to the Soul language setting so a fixed Persian reply language is honoured.
 
 - Checked Android background input acceptance for the selected display and app, and stopped for manual takeover when input was rejected instead of reporting a successful click. For #1012.
 

@@ -338,7 +338,9 @@ class MuseAgent:
         (``ui_language``); else the script of the message."""
         fixed = self.settings.agent.language
         if fixed not in ("", "auto"):
-            return prompts.LANGUAGE_FIXED.format(language=fixed)
+            # A fixed language typed in its own script ("فارسی") is named in English,
+            # the way a BCP-47 tag is; anything else is passed through as written.
+            return prompts.LANGUAGE_FIXED.format(language=prompts.language_name(fixed) or fixed)
         detected = prompts.detect_language(user_input)
         ui = prompts.language_name(self.ui_language)
         if ui:
@@ -502,7 +504,7 @@ class MuseAgent:
             self.last_stop_reason = f"budget:{reason}"
             reply_language = language or self.ui_language or self.settings.agent.language
             if reply_language in ("", "auto"):
-                reply_language = "zh" if prompts.detect_language(user_input) == "Chinese" else "en"
+                reply_language = prompts.reply_tag(user_input)
             final = task_budget.BudgetExceeded(reason).message(reply_language)
             if self.last_retry_summary:
                 final = f"{final}\n\n{self.last_retry_summary}"

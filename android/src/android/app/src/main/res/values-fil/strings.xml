@@ -245,6 +245,8 @@
     <string name="soul_lang_auto">Awto</string>
     <string name="soul_lang_zh">中文</string>
     <string name="soul_lang_en">English</string>
+    <!-- nanoMuse: Persian reply-language option (soul.lang "fa") -->
+    <string name="soul_lang_fa">فارسی</string>
     <string name="soul_body_placeholder">Ilarawan kung paano dapat magsalita, mag-isip, at kumilos ang Agent…</string>
     <string name="soul_length_indicator">%1$d na karakter</string>
     <string name="soul_count_zero">0 karakter</string>

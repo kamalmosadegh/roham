@@ -3,6 +3,7 @@ package io.github.nanomuse.sync
 import android.content.Context
 import com.openminis.app.R
 import com.openminis.app.ui.chat.AssistantBlock
+import io.github.nanomuse.chat.ReplyLanguage
 import io.github.nanomuse.hub.Device
 import io.github.nanomuse.hub.Hub
 import io.github.nanomuse.hub.HubErrors
@@ -15,7 +16,15 @@ import org.json.JSONObject
 
 /** Owns a remote reply, not a local agent run. All UI callbacks run in the caller's scope. */
 class RemoteTaskChat(private val context: Context, private val device: Device, text: String, val callId: String) : RemoteChatBridge.Task {
-    private val task = RemoteDeviceTask(device, text, Computers.uiLanguage(context), callId)
+    // The tag the target answers in: the detected language of the text when detection
+    // names one outright, else this phone's screen language. A Persian task from an
+    // English-locale phone must come back in Persian, not English.
+    private val task = RemoteDeviceTask(
+        device,
+        text,
+        ReplyLanguage.outgoingTag(text, Computers.uiLanguage(context)),
+        callId,
+    )
     private val reply = RemoteTaskReply(device.id)
     private var ended = false
     override var failed = false

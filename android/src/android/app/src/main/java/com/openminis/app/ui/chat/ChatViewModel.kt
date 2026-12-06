@@ -10676,10 +10676,20 @@ Scheduled tasks: crontab / at / nohup loops will stop when the app is suspended,
         // nanoMuse: cache providers match a byte prefix. Keep the safety policy and Hands ladder
         // ahead of every memory/runtime/session fragment, then append volatile data deterministically.
         val sessionKey = realSessionId.ifEmpty { sessionId }
+        // nanoMuse: name the reply language explicitly. A generic "match the user's
+        // input" rule lets the model drift to English on Persian input; naming the
+        // detected language (or the fixed SOUL.md language) holds it, the way the
+        // Python runtime names it in its language rule.
+        val replyLanguage = io.github.nanomuse.chat.ReplyLanguage.directive(
+            fixedSoulLang = com.openminis.app.agent.SoulStore.load(context)?.metadata?.lang,
+            latestUserText = _messages.value.lastOrNull { it.role == "user" }?.content,
+            deviceTag = lang,
+        )
         val runtimeContext = """
             Runtime context:
             - Current date: $dateStr ($tzId)
             - Device language: $lang
+            - $replyLanguage
             - minis-model-use models available: $modelUseCount
         """.trimIndent()
         val namingAddendum = if (nmFirstConversation.isBoundTo(sessionKey)) {

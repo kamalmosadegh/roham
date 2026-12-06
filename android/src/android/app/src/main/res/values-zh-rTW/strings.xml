@@ -249,6 +249,8 @@
     <string name="soul_lang_auto">自動</string>
     <string name="soul_lang_zh">中文</string>
     <string name="soul_lang_en">English</string>
+    <!-- nanoMuse: Persian reply-language option (soul.lang "fa") -->
+    <string name="soul_lang_fa">فارسی</string>
     <string name="soul_body_placeholder">描述 Agent 說話的口吻、思考方式與行為…</string>
     <string name="soul_length_indicator">%1$d 個字</string>
     <string name="soul_count_zero">0 個字</string>

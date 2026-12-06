@@ -112,11 +112,19 @@ _LANGUAGE_NAMES: dict[str, str] = {
 }
 
 
+# A language written in its own script, as a person types it in Settings ("فارسی"):
+# the rule names it in English, the way it names a BCP-47 tag.
+_LANGUAGE_NATIVE_NAMES: dict[str, str] = {
+    "فارسی": "Persian",
+}
+
+
 def language_name(tag: str) -> str:
     """The language a BCP-47 tag names, as the language rule writes it: ``zh-CN`` and
     ``zh-Hans`` are "Chinese (Simplified)", ``zh-TW`` "Chinese (Traditional)", ``pt-BR``
-    "Portuguese". Android's ``in``/``tl`` and ``_`` separators are taken too. Empty or
-    unknown returns "" and the caller falls back to the message's script."""
+    "Portuguese". Android's ``in``/``tl`` and ``_`` separators are taken too, and so is a
+    language typed in its own script ("فارسی" is "Persian"). Empty or unknown returns ""
+    and the caller falls back to the message's script."""
     t = str(tag or "").strip().replace("_", "-").lower()
     if not t or len(t) > 20 or not all(ch.isalnum() or ch == "-" for ch in t):
         return ""
@@ -128,8 +136,18 @@ def language_name(tag: str) -> str:
         for p in parts[1:]:
             if p in ("hant", "hans", "tw", "hk", "mo", "cn", "sg"):
                 return _LANGUAGE_NAMES[f"zh-{p}"]
-    return _LANGUAGE_NAMES.get(parts[0], "")
+    name = _LANGUAGE_NAMES.get(parts[0], "")
+    if name:
+        return name
+    # Arabic yeh and kaf typed in place of the Persian ones still name the language.
+    native = parts[0].replace("\u064a", "\u06cc").replace("\u0643", "\u06a9")
+    return _LANGUAGE_NATIVE_NAMES.get(native, "")
 
+
+# Letters Persian uses that Arabic does not: pe, che, zhe, gaf, plus the Persian forms
+# of kaf and yeh (Arabic writes ك and ي). Any of them in a message names it Persian;
+# the Arabic range below only fires when none of them is present.
+_PERSIAN_LETTERS = "\u067e\u0686\u0698\u06af\u06a9\u06cc"  # پ چ ژ گ ک ی
 
 _SCRIPTS: list[tuple[str, str]] = [
     ("Japanese", "\u3040-\u30ff"),  # hiragana / katakana take precedence over kanji
@@ -160,10 +178,14 @@ def detect_language(text: str) -> str:
     hedged "English (or whichever language the message is written in)", so Spanish or French
     users are not told they write English. Naming English outright matters: with the hedge
     alone a model that has just read Chinese tool output (a chat app's screen, a skill's
-    Chinese goal) answered an English message in Chinese.
+    Chinese goal) answered an English message in Chinese. Persian is told apart from Arabic
+    first: a message with a Persian-only letter (پ چ ژ گ) or the Persian forms of kaf and
+    yeh (ک ی) is Persian, and only Arabic script without any of them is Arabic.
     """
     import re
 
+    if re.search(f"[{_PERSIAN_LETTERS}]", text):
+        return "Persian"
     for name, ranges in _SCRIPTS:
         if re.search(f"[{ranges}]", text):
             return name
@@ -171,6 +193,15 @@ def detect_language(text: str) -> str:
     if sum(1 for w in words if w in _ENGLISH_WORDS) >= 2:
         return "English"
     return "English (or whichever language the message is actually written in)"
+
+
+def reply_tag(text: str) -> str:
+    """The BCP-47 tag a message answers in when the reply language is "auto": "zh" for
+    Chinese, "fa" for Persian, "en" for anything else. The budget message and the
+    operator's failure note only separate Chinese and Persian from English today, so
+    anything else falls back to English."""
+    detected = detect_language(text)
+    return {"Chinese": "zh", "Persian": "fa"}.get(detected, "en")
 
 
 MEMORY_SECTION = """
@@ -355,5 +386,6 @@ __all__ = [
     "USER_PROFILE_SECTION",
     "detect_language",
     "language_name",
+    "reply_tag",
     "split_quiet",
 ]

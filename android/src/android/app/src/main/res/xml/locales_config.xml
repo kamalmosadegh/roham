@@ -51,4 +51,7 @@
          file (verified on Android 13 and 17), so the wording avoids
          Brazil-only slang where a neutral choice reads naturally in both. -->
     <locale android:name="pt-BR"/>
+    <!-- nanoMuse: Persian. No legacy-code caveat: values-fa serves both
+         "fa" and "fa-IR". Persian plurals are the English one/other pair. -->
+    <locale android:name="fa"/>
 </locale-config>

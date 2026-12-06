@@ -677,3 +677,51 @@ def test_language_name_from_tags():
     assert language_name("in") == language_name("id") == "Indonesian"
     assert language_name("") == language_name("tlh") == language_name("x" * 40) == ""
     assert language_name("en; drop table") == ""
+
+
+def test_detect_language_tells_persian_from_arabic():
+    """Persian-only letters (پ چ ژ گ) and the Persian forms of kaf and yeh (ک ی) name a
+    message Persian; Arabic script without any of them stays Arabic."""
+    from nanomuse.prompts import detect_language, reply_tag
+
+    assert detect_language("سلام، لطفا یک ایمیل به مدیر بنویس") == "Persian"
+    assert reply_tag("سلام، لطفا یک ایمیل به مدیر بنویس") == "fa"
+    # a Persian-only letter alone is enough, with no ک or ی in the message
+    assert detect_language("چرا دیر آمد؟") == "Persian"
+    # Arabic loanwords do not change it while a Persian letter is present
+    assert detect_language("سلام، لطفا قرارداد را بررسی کن و نتیجه را بگو") == "Persian"
+    # Arabic script without a Persian letter stays Arabic (ك and ي are the Arabic forms)
+    assert detect_language("السلام عليكم، كيف حالك اليوم؟") == "Arabic"
+    assert reply_tag("السلام عليكم، كيف حالك اليوم؟") == "en"
+    assert detect_language("请帮我写一封邮件") == "Chinese"
+    assert reply_tag("请帮我写一封邮件") == "zh"
+    assert detect_language("Please write an email to the manager") == "English"
+    assert reply_tag("Please write an email to the manager") == "en"
+
+
+def test_language_name_from_persian_script():
+    from nanomuse.prompts import language_name
+
+    assert language_name("fa") == "Persian"
+    assert language_name("fa-IR") == "Persian"
+    assert language_name("فارسی") == "Persian"
+    assert language_name("فارسي") == "Persian"  # the Arabic yeh spelling
+
+
+async def test_language_rule_detects_persian_in_auto_mode(settings: Settings):
+    """A Persian message in auto mode names Persian in the system prompt, so the reply
+    comes back in Persian instead of English."""
+    agent, llm, *_ = make_agent(settings, [LLMResponse(content="ok")])
+    await agent.run("سلام، لطفا یک ایمیل بنویس")
+    system = llm.calls[0]["messages"][0].content
+    assert "written in Persian" in system
+
+
+async def test_fixed_reply_language_farsi_names_persian(settings: Settings):
+    """A fixed language typed in its own script ("فارسی") is named Persian in the system
+    prompt, not passed through raw."""
+    settings.agent.language = "فارسی"
+    agent, llm, *_ = make_agent(settings, [LLMResponse(content="ok")])
+    await agent.run("hello", language="en")
+    system = llm.calls[0]["messages"][0].content
+    assert "written in Persian" in system and "app is set to" not in system

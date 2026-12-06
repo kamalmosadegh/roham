@@ -27,9 +27,13 @@ class BudgetExceeded(RuntimeError):
         super().__init__(f"Task stopped: {reason} budget reached.")
 
     def message(self, language: str = "") -> str:
-        if language.lower().startswith("zh"):
+        lang = (language or "").strip().lower()
+        if lang.startswith("zh"):
             reason = {"token": "token", "cost": "费用", "time": "时间", "context": "上下文"}
             return f"任务已停止：达到{reason.get(self.reason, self.reason)}预算。"
+        if lang.startswith("fa") or lang in ("persian", "farsi", "فارسی"):
+            reason = {"token": "توکن", "cost": "هزینه", "time": "زمان", "context": "متن"}
+            return f"کار متوقف شد: سقف {reason.get(self.reason, self.reason)} رسید."
         return str(self)
 
 
