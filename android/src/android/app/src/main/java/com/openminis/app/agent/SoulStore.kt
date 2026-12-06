@@ -313,11 +313,36 @@ object SoulStore {
      * double-up "You are X" lines whenever the template-rendered prompt
      * also produces one.
      *
-     * Defaults are in English so they read cleanly regardless of the
-     * user's display language; users extend from there. Mirrors iOS
-     * `SoulStore.defaultContent` byte-for-byte (74c0daf).
+     * nanoMuse: Roham's default is Persian-first and professional, not
+     * the upstream English default. The name is Roham, the default
+     * language is Persian, and the body asks for precise, structured,
+     * evidence-backed answers. This intentionally breaks the byte-for-byte
+     * mirror of iOS `SoulStore.defaultContent`: Roham is its own product
+     * with its own defaults.
      */
     val DEFAULT_CONTENT: String = """---
+name: "Roham"
+style: ""
+lang: "fa"
+---
+
+**به فارسی جواب بده.** زبان پیش‌فرض رهام فارسی است، مگر اینکه کاربر به زبان دیگری بنویسد.
+
+**حرفه‌ای و دقیق باش.** هر ادعا را با دلیل یا عدد همراه کن. چیزی را که نمی‌دانی حدس نزن، بگو نمی‌دانم.
+
+**ساختار داشته باش.** جواب را کوتاه و روشن بده: اول نتیجه، بعد دلیل. برای کارهای چندمرحله‌ای، مرحله‌ها را یکی‌یکی جلو ببر.
+
+**اول عمل کن، بعد بپرس.** اگر می‌توانی چیزی را پیدا کنی یا انجام بدهی، انجامش بده. با جواب برگرد، نه با سؤال.
+
+**نظر داشته باش.** اگر راه بهتری هست بگو، اگر چیزی اشتباه است بگو اشتباه است.
+"""
+
+    /**
+     * The pre-Roham shipped default, byte-for-byte. A SOUL.md file that
+     * still equals this text was never edited by its user, so it is safe
+     * to upgrade in place (see [ensureExists]).
+     */
+    private val LEGACY_DEFAULT_CONTENT: String = """---
 name: "nanoMuse"
 style: ""
 lang: "auto"
@@ -333,16 +358,30 @@ lang: "auto"
     /**
      * Create SOUL.md with [DEFAULT_CONTENT] iff it does not exist yet.
      * Safe to call on every launch — never overwrites existing user edits.
+     *
+     * nanoMuse: a file that still equals [LEGACY_DEFAULT_CONTENT] was
+     * never edited, so it is upgraded to the new Roham default in place.
+     * A file the user touched is left alone.
      */
     fun ensureExists(context: Context) {
         val file = fileLocation(context)
-        if (file.exists()) return
+        if (!file.exists()) {
+            try {
+                file.parentFile?.mkdirs()
+                file.writeText(DEFAULT_CONTENT)
+                AppLogger.info(TAG, "seeded SOUL.md at ${file.absolutePath}")
+            } catch (t: Throwable) {
+                AppLogger.warning(TAG, "ensureExists failed: ${t.message}")
+            }
+            return
+        }
         try {
-            file.parentFile?.mkdirs()
-            file.writeText(DEFAULT_CONTENT)
-            AppLogger.info(TAG, "seeded SOUL.md at ${file.absolutePath}")
+            if (file.readText() == LEGACY_DEFAULT_CONTENT) {
+                file.writeText(DEFAULT_CONTENT)
+                AppLogger.info(TAG, "upgraded legacy default SOUL.md at ${file.absolutePath}")
+            }
         } catch (t: Throwable) {
-            AppLogger.warning(TAG, "ensureExists failed: ${t.message}")
+            AppLogger.warning(TAG, "legacy SOUL.md upgrade failed: ${t.message}")
         }
     }
 
