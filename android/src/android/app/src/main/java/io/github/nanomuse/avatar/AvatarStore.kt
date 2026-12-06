@@ -18,7 +18,7 @@ import java.io.FileOutputStream
  * The user's own face for the agent: one chosen picture plus, when the image model could make
  * them, one picture per mood. Everything lives under `minis-global/nanomuse/avatar/` as PNGs so
  * it survives updates and can be backed up like the rest of the app's files. Null means the
- * no drawn face; a profile emoji is worn before the built-in dragon.
+ * no drawn face; a profile emoji is worn before the built-in Roham character.
  */
 data class AvatarSet(
     val base: ImageBitmap,
@@ -107,7 +107,7 @@ object AvatarStore {
         io.github.nanomuse.cloud.ProfileSync.changed()
     }
 
-    /** Back to the built-in dragon. Candidates are kept so the user can pick again without paying. */
+    /** Back to the built-in Roham character. Candidates are kept so the user can pick again without paying. */
     fun reset() {
         EmojiLook.save(emojiFile(), null)
         AvatarMotion.clear()

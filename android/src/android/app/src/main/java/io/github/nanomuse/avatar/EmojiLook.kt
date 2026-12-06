@@ -34,7 +34,7 @@ data class EmojiLook(val emoji: String, val color: String) {
         /** An unchanged look is omitted: a rename must not overwrite a newer remote look. */
         fun writeProfile(body: JSONObject, look: EmojiLook?, changed: Boolean) {
             if (!changed) return
-            body.put("avatar", if (look == null) "dragon" else "emoji")
+            body.put("avatar", if (look == null) "roham" else "emoji")
             if (look != null) body.put("emoji", look.emoji).put("color", look.color)
         }
     }

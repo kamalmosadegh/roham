@@ -57,7 +57,7 @@ object ProfileSync {
     /** The face's clips as the account lists them (`{mood: {sha256, mime, bytes}}`, relay 0.29), to add this phone's to. */
     private const val KEY_CLIPS = "account_clips"
     private const val PUSH_DELAY_MS = 2_500L
-    private const val DRAGON = "dragon"
+    private const val ROHAM = "roham"
 
     private val moods = mapOf(
         "idle" to AgentMood.IDLE,
@@ -255,7 +255,7 @@ object ProfileSync {
         val p = prefs(context)
         val stamp = faceStamp()
         // A phone that never pushed or pulled and wears no face has nothing to say about the
-        // look: its first write must not put the dragon over a face the account already has.
+        // look: its first write must not put Roham over a face the account already has.
         val sameFace = stamp == p.getString(KEY_PUSHED_FACE, null).orEmpty()
         val connectors = SharedConnectors.mine(context)
         val sameConnectors = connectors.toString() == p.getString(KEY_PUSHED_CONNECTORS, null)
@@ -269,10 +269,10 @@ object ProfileSync {
         val cur = AvatarStore.current.value
         var sentHash: String? = null
         if (cur == null) {
-            // The dragon goes up only when this phone took a face off (a reset): a rename or a
+            // Roham goes up only when this phone took a face off (a reset): a rename or a
             // connector change on a phone without a face leaves the look as the relay has it
-            // (relay 0.25 keeps a field that is absent). Before, every such write carried the
-            // dragon and the account's face vanished from the other devices.
+            // (relay 0.25 keeps a field that is absent). Before, every such write carried
+            // Roham and the account's face vanished from the other devices.
             io.github.nanomuse.avatar.EmojiLook.writeProfile(body, AvatarStore.emoji.value, changed = !sameFace)
         } else {
             body.put("avatar", "face")

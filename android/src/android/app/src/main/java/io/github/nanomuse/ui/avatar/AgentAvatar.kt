@@ -44,17 +44,17 @@ import io.github.nanomuse.avatar.AvatarStore
 import kotlinx.coroutines.delay
 
 /**
- * What the face is doing. The built-in character — a small pale-yellow dragon, drawn and posed
- * with qwen-image-3.0-pro and animated with MiniMax-H3 (the 0.1.21 defaults; a user's own face now
- * comes from qwen-image-3.0 and wan2.2-i2v-flash, the same way) —
- * has a still per mood and a 4-second looping clip for the four moods that last long enough
- * to move; a custom face has a picture per mood when the image model could pose it.
+ * What the face is doing. The built-in character is Roham, the young hero
+ * in the blue robe with the gold circlet (see docs/roham-character-sheet.md).
+ * Each mood has a still; the looping clips are off (motion is null) so the
+ * Roham stills are what the user sees. A custom face has a picture per mood
+ * when the image model could pose it.
  */
 enum class AgentMood(@DrawableRes val drawable: Int, @RawRes val motion: Int?) {
-    IDLE(R.drawable.nm_avatar_idle, R.raw.nm_motion_idle),
-    WORKING(R.drawable.nm_avatar_working, R.raw.nm_motion_working),
-    WAITING(R.drawable.nm_avatar_waiting, R.raw.nm_motion_waiting),
-    HAPPY(R.drawable.nm_avatar_happy, R.raw.nm_motion_happy),
+    IDLE(R.drawable.nm_avatar_idle, null),
+    WORKING(R.drawable.nm_avatar_working, null),
+    WAITING(R.drawable.nm_avatar_waiting, null),
+    HAPPY(R.drawable.nm_avatar_happy, null),
     ERROR(R.drawable.nm_avatar_error, null),
 }
 
@@ -120,7 +120,7 @@ fun rememberAgentMood(isStreaming: Boolean, error: String?): AgentMood {
 }
 
 /**
- * The face at [size]: the built-in dragon, or the user's own picture set from Settings →
+ * The face at [size]: the built-in Roham character, or the user's own picture set from Settings →
  * Appearance. It cross-fades between moods and moves the way Muse's does — a slow breath at
  * rest, a busy bob while working, a curious tilt while waiting, a pop when it is pleased and a
  * quick shake when something failed. Tapping it opens the appearance page. A clip of the
@@ -283,8 +283,8 @@ fun AgentAvatar(
 }
 
 /**
- * The face on its pale disc, the way both headers show it. Every face — the built-in dragon
- * too — brings its own white background and fills the disc.
+ * The face on its pale disc, the way both headers show it. Every face — the built-in Roham
+ * character too — brings its own white background and fills the disc.
  */
 @Composable
 fun AgentAvatarDisc(
