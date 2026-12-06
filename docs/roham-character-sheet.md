@@ -2,7 +2,9 @@
 
 The mascot of the Roham app (the Persianized nanoMuse fork). Roham replaces the
 bundled dragon as the agent's face on Android: the five `nm_avatar_*` stills in
-`android/src/android/app/src/main/res/drawable-nodpi/`.
+`android/src/android/app/src/main/res/drawable-nodpi/`. The dragon motion clips
+(`res/raw/nm_motion_*.mp4`) were deleted, and the built-in moods carry no clip,
+so the Roham stills are what the user sees.
 
 Reference image: `docs/roham-character/roham-character-sheet.png`
 (full body, face close-up, and the five expressions).

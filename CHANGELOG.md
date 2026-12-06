@@ -66,7 +66,11 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 
 ### Android
 
-- Named the reply language in the chat system prompt (Persian when the latest message is written in Persian, Arabic, Chinese and the other detected languages the same way) so Persian input is answered in Persian instead of English, and added Persian ("fa") to the Soul language setting so a fixed Persian reply language is honoured.
+- Made gemini-3.1-pro-preview the default Gemini model: Google retired gemini-3-pro-preview, so a fresh install hit a 404 on the first answer.
+
+- Seeded a Persian-first professional default soul (Roham, Persian reply language, precise structured answers) and upgraded an untouched shipped default soul to it on launch, so answers come back professional in Persian.
+
+- Made the Roham character the default avatar: the upstream dragon motion clips played over the Roham stills and covered them, so the built-in moods carry no clip now and the dragon clips are deleted. The relay profile value and the default avatar description say Roham too.
 
 - Checked Android background input acceptance for the selected display and app, and stopped for manual takeover when input was rejected instead of reporting a successful click. For #1012.
 
