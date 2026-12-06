@@ -35,7 +35,7 @@ class EmojiLookTest {
         assertNull(EmojiLook.load(first))
     }
 
-    @Test fun `a rename preserves the remote emoji while an explicit reset publishes dragon`() {
+    @Test fun `a rename preserves the remote emoji while an explicit reset publishes roham`() {
         val look = EmojiLook("🦊", "#112233")
         val body = JSONObject()
         EmojiLook.writeProfile(body, look, changed = false)
@@ -46,7 +46,7 @@ class EmojiLookTest {
         assertEquals("#112233", body.getString("color"))
         val reset = JSONObject()
         EmojiLook.writeProfile(reset, null, changed = true)
-        assertEquals("dragon", reset.getString("avatar"))
+        assertEquals("roham", reset.getString("avatar"))
     }
 
     @Test fun `damaged persisted metadata does not prevent startup`() {
