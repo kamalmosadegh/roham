@@ -72,6 +72,10 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 
 - Made the Roham character the default avatar: the upstream dragon motion clips played over the Roham stills and covered them, so the built-in moods carry no clip now and the dragon clips are deleted. The relay profile value and the default avatar description say Roham too.
 
+- Translated every upstream menu string into Persian, so menus read in Persian with Persian selected instead of falling back to English. The Persian file covers all 1,756 upstream strings except the app name, which already lives in its own Persian file as رهام.
+
+- Added Roham simple mode, on by default: a fresh install opens with a one-page Persian-first welcome (Persian pre-selected, one Start button) and Settings shows a short list (language, hands, model, about) with the full settings one tap away under Advanced settings. Nothing is removed.
+
 - Checked Android background input acceptance for the selected display and app, and stopped for manual takeover when input was rejected instead of reporting a successful click. For #1012.
 
 - Enabled Feed preparation from new chat messages and goal deadline notifications by default while preserving saved off choices, memory exclusions and system notification permissions. Older check-in-only chat references stayed out of model preparation.

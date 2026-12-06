@@ -1440,5 +1440,15 @@
     <string name="nm_hands_wireless_repair_sub">اگر اندروید دستگاه‌های جفت‌شده را پاک کرد یا مجوز منقضی شد، جفت‌سازی را دوباره اجرا کنید</string>
     <string name="nm_codex_catalogue_fallback">فهرست مدل‌های Codex به‌روز نشد. مدل‌های ذخیره‌شده یا داخلی نشان داده می‌شوند.</string>
     <string name="nm_chat_setup_failed">آماده‌سازی این پیام نشد. بررسی کنید گفت‌وگو هنوز وجود دارد و دستگاه فضای خالی دارد.</string>
+    <string name="nm_simple_settings_title">تنظیمات ساده</string>
+    <string name="nm_simple_language">زبان</string>
+    <string name="nm_simple_about">درباره</string>
+    <string name="nm_simple_advanced">تنظیمات پیشرفته</string>
+    <string name="nm_simple_advanced_sub">همه تنظیمات، برای کسانی که با آن‌ها آشنا هستند</string>
+    <string name="nm_simple_hands_on">روشن</string>
+    <string name="nm_simple_hands_off">خاموش</string>
+    <string name="nm_simple_setup_title">رهام فارسی صحبت می‌کند</string>
+    <string name="nm_simple_setup_sub">با یک ضربه فارسی صحبت کنید. بدون کلید و بدون تنظیمات.</string>
+    <string name="nm_simple_setup_lang">زبان: فارسی. بعدا می‌توانید آن را در تنظیمات عوض کنید.</string>
 </resources>
 

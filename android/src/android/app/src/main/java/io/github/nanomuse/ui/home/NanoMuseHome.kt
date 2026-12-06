@@ -88,8 +88,10 @@ import io.github.nanomuse.ui.header.openSoulSettings
 import io.github.nanomuse.ui.header.rememberNanoMuseStatusLine
 import io.github.nanomuse.ui.ideas.IdeasTab
 import io.github.nanomuse.ui.library.LibraryTab
+import io.github.nanomuse.simple.SimpleMode
 import io.github.nanomuse.ui.onboarding.FirstRunSetup
 import io.github.nanomuse.ui.onboarding.FirstRunSetupScreen
+import io.github.nanomuse.ui.simple.SimpleSetupScreen
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -213,6 +215,9 @@ fun NanoMuseHome(
         }
     }
     var setupDone by remember { mutableStateOf(FirstRunSetup.isDone(context)) }
+    // Roham simple mode: a fresh install meets the one-page Persian-first
+    // welcome before the regular setup; returning users never see it again.
+    var simpleSetupSeen by remember { mutableStateOf(SimpleMode.setupSeen(context)) }
     // A provider of the person's own that could answer: enabled and holding a credential. The
     // Cloud instance is the account, counted through `signedIn` below.
     val cloudId = io.github.nanomuse.cloud.NanoMuseCloud.instance(context)?.id
@@ -567,7 +572,9 @@ fun NanoMuseHome(
     ) { current ->
         when (current) {
             HomePhase.LOADING -> Surface(color = MuseTones.surface, modifier = Modifier.fillMaxSize()) {}
-            HomePhase.SETUP -> FirstRunSetupScreen(
+            HomePhase.SETUP -> if (!simpleSetupSeen) SimpleSetupScreen(
+                onContinue = { simpleSetupSeen = true },
+            ) else FirstRunSetupScreen(
                 agentName = agentName,
                 signedIn = signedIn == true,
                 hasGroups = hasGroups,

@@ -1466,4 +1466,14 @@
     <string name="nm_hands_wireless_repair_sub">Refă asocierea dacă Android a șters dispozitivele asociate sau autorizarea a expirat</string>
     <string name="nm_codex_catalogue_fallback">Lista modelelor Codex nu a putut fi actualizată. Sunt afișate modelele salvate sau integrate.</string>
     <string name="nm_chat_setup_failed">Mesajul nu a putut fi pregătit. Verifică dacă mai există conversația și dacă dispozitivul are spațiu liber.</string>
+    <string name="nm_simple_settings_title">Simple settings</string>
+    <string name="nm_simple_language">Language</string>
+    <string name="nm_simple_about">About</string>
+    <string name="nm_simple_advanced">Advanced settings</string>
+    <string name="nm_simple_advanced_sub">Every setting, for people who know what they do</string>
+    <string name="nm_simple_hands_on">On</string>
+    <string name="nm_simple_hands_off">Off</string>
+    <string name="nm_simple_setup_title">Roham speaks Persian</string>
+    <string name="nm_simple_setup_sub">One tap and you talk in Persian. No key, no setup.</string>
+    <string name="nm_simple_setup_lang">Language: Persian. You can change it later in Settings.</string>
 </resources>

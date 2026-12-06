@@ -1462,4 +1462,14 @@
     <string name="nm_hands_wireless_repair_sub">Vuelve a vincular si Android borró los dispositivos vinculados o caducó la autorización</string>
     <string name="nm_codex_catalogue_fallback">No se pudo actualizar la lista de modelos de Codex. Se muestran los modelos guardados o integrados.</string>
     <string name="nm_chat_setup_failed">No se pudo preparar el mensaje. Comprueba que la conversación exista y que el dispositivo tenga espacio libre.</string>
+    <string name="nm_simple_settings_title">Simple settings</string>
+    <string name="nm_simple_language">Language</string>
+    <string name="nm_simple_about">About</string>
+    <string name="nm_simple_advanced">Advanced settings</string>
+    <string name="nm_simple_advanced_sub">Every setting, for people who know what they do</string>
+    <string name="nm_simple_hands_on">On</string>
+    <string name="nm_simple_hands_off">Off</string>
+    <string name="nm_simple_setup_title">Roham speaks Persian</string>
+    <string name="nm_simple_setup_sub">One tap and you talk in Persian. No key, no setup.</string>
+    <string name="nm_simple_setup_lang">Language: Persian. You can change it later in Settings.</string>
 </resources>

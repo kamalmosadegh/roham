@@ -1458,4 +1458,14 @@
     <string name="nm_hands_wireless_repair_sub">Gandingkan semula jika Android memadam peranti digandingkan atau keizinan tamat tempoh</string>
     <string name="nm_codex_catalogue_fallback">Senarai model Codex tidak dapat dimuat semula. Model yang disimpan atau terbina dalam dipaparkan.</string>
     <string name="nm_chat_setup_failed">Mesej tidak dapat disediakan. Pastikan perbualan masih wujud dan peranti mempunyai ruang kosong.</string>
+    <string name="nm_simple_settings_title">Simple settings</string>
+    <string name="nm_simple_language">Language</string>
+    <string name="nm_simple_about">About</string>
+    <string name="nm_simple_advanced">Advanced settings</string>
+    <string name="nm_simple_advanced_sub">Every setting, for people who know what they do</string>
+    <string name="nm_simple_hands_on">On</string>
+    <string name="nm_simple_hands_off">Off</string>
+    <string name="nm_simple_setup_title">Roham speaks Persian</string>
+    <string name="nm_simple_setup_sub">One tap and you talk in Persian. No key, no setup.</string>
+    <string name="nm_simple_setup_lang">Language: Persian. You can change it later in Settings.</string>
 </resources>

@@ -12,7 +12,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.openminis.app.deeplink.DeepLinkAction
@@ -817,6 +819,19 @@ fun AppNavigation(
         }
 
         composable(Routes.SETTINGS) {
+            // nanoMuse: simple mode shows Roham's short settings first; the full
+            // settings stay one tap away under Advanced settings, for this visit.
+            var showAdvanced by remember { mutableStateOf(false) }
+            if (io.github.nanomuse.simple.SimpleMode.isEnabled(context) && !showAdvanced) {
+                io.github.nanomuse.ui.simple.SimpleSettingsScreen(
+                    onBack = { navController.safePopBackStack() },
+                    onAppearanceClick = { navController.safeNavigate(Routes.APPEARANCE) },
+                    onModelsClick = { navController.safeNavigate(io.github.nanomuse.ui.models.ROUTE_MODELS) },
+                    onHandsClick = { navController.safeNavigate(io.github.nanomuse.ui.hands.ROUTE_HANDS) },
+                    onAboutClick = { navController.safeNavigate(Routes.ABOUT) },
+                    onAdvancedClick = { showAdvanced = true },
+                )
+            } else {
             SettingsScreen(
                 onBack = { navController.safePopBackStack() },
                 onProvidersClick = { navController.safeNavigate(Routes.PROVIDER_LIST) },
@@ -849,6 +864,7 @@ fun AppNavigation(
                 onMountedFoldersClick = { navController.safeNavigate(Routes.MOUNTED_FOLDERS) },
                 onSharedFoldersClick = { navController.safeNavigate(Routes.SHARED_FOLDERS) },
             )
+            }
         }
 
         composable(Routes.BACKUP) {

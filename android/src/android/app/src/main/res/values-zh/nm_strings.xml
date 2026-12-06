@@ -1435,4 +1435,14 @@
     <string name="nm_hands_wireless_repair_sub">如果系统清除了已配对设备或授权失效，可重新配对一次</string>
     <string name="nm_codex_catalogue_fallback">未能刷新 Codex 模型列表，当前显示已保存或内置的模型。</string>
     <string name="nm_chat_setup_failed">未能准备这条消息。请检查对话是否仍然存在，以及设备是否有可用存储空间。</string>
+    <string name="nm_simple_settings_title">简单设置</string>
+    <string name="nm_simple_language">语言</string>
+    <string name="nm_simple_about">关于</string>
+    <string name="nm_simple_advanced">高级设置</string>
+    <string name="nm_simple_advanced_sub">全部设置，适合了解这些设置的人</string>
+    <string name="nm_simple_hands_on">开</string>
+    <string name="nm_simple_hands_off">关</string>
+    <string name="nm_simple_setup_title">Roham 会说波斯语</string>
+    <string name="nm_simple_setup_sub">点一下即可用波斯语交谈，无需密钥，无需设置。</string>
+    <string name="nm_simple_setup_lang">语言：波斯语。之后可以在设置中更改。</string>
 </resources>
